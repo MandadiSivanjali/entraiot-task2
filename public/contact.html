@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2c0b19">
+    <meta name="description" content="Get in touch with Saree Elegance for help choosing a saree, tracking an order, or learning more about our collections.">
+    <title>Contact Us | Saree Elegance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="contact">
+
+    <div id="site-header"></div>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <p class="crumbs"><a href="index.html">Home</a> / Contact Us</p>
+                <h1>Let's Talk <em>Elegance</em></h1>
+                <p>Questions about a saree, an order, or a special occasion? We're here to help.</p>
+            </div>
+        </section>
+
+        <section class="contact">
+            <div class="container contact-grid">
+                <aside class="contact-info reveal">
+                    <span class="eyebrow">WE'RE HERE FOR YOU</span>
+                    <h2>Get in touch.</h2>
+                    <p>Whether you need help finding the perfect drape or have a question about your order, our team would love to hear from you.</p>
+
+                    <div class="info-card">
+                        <span aria-hidden="true">✉</span>
+                        <div><h4>Email us</h4><p>sareeelegance@example.com</p></div>
+                    </div>
+                    <div class="info-card">
+                        <span aria-hidden="true">☎</span>
+                        <div><h4>Call or WhatsApp</h4><p>+91 98765 43210</p></div>
+                    </div>
+                    <div class="info-card">
+                        <span aria-hidden="true">⌖</span>
+                        <div><h4>Visit us</h4><p>Guntur, Andhra Pradesh, India</p></div>
+                    </div>
+                    <div class="info-card">
+                        <span aria-hidden="true">◷</span>
+                        <div><h4>Store hours</h4><p>Monday – Saturday · 10 AM – 8 PM</p></div>
+                    </div>
+                </aside>
+
+                <form class="contact-form reveal" id="contact-form" novalidate>
+                    <span class="eyebrow">SEND US A NOTE</span>
+                    <h2>How can we help?</h2>
+                    <p class="form-intro">Fill in the details below and we'll get back to you as soon as possible.</p>
+
+                    <div class="field">
+                        <label for="c-name">Full name</label>
+                        <input type="text" id="c-name" name="name" placeholder="Enter your full name" autocomplete="name" required>
+                        <small class="error" aria-live="polite"></small>
+                    </div>
+                    <div class="field">
+                        <label for="c-email">Email address</label>
+                        <input type="email" id="c-email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                        <small class="error" aria-live="polite"></small>
+                    </div>
+                    <div class="field">
+                        <label for="c-phone">Phone number <span>(optional)</span></label>
+                        <input type="tel" id="c-phone" name="phone" placeholder="Your 10-digit mobile number" autocomplete="tel">
+                        <small class="error" aria-live="polite"></small>
+                    </div>
+                    <div class="field">
+                        <label for="c-message">Your message</label>
+                        <textarea id="c-message" name="message" rows="5" placeholder="Tell us what you need help with..." required></textarea>
+                        <small class="error" aria-live="polite"></small>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Send message <span aria-hidden="true">→</span></button>
+                    <p class="form-success" id="form-success" hidden role="status">Thank you! Your message has been received. We'll get back to you shortly.</p>
+                </form>
+            </div>
+        </section>
+
+        <section class="faq-section">
+            <div class="container narrow">
+                <div class="section-head reveal">
+                    <span class="eyebrow">A LITTLE HELP</span>
+                    <h2>Frequently asked questions</h2>
+                </div>
+                <details class="faq reveal">
+                    <summary>How long does delivery take?</summary>
+                    <p>Most orders are delivered within 4–7 working days across India.</p>
+                </details>
+                <details class="faq reveal">
+                    <summary>Can I return a saree?</summary>
+                    <p>Yes, unused sarees with tags can be returned within 7 days of delivery.</p>
+                </details>
+                <details class="faq reveal">
+                    <summary>Are your silk sarees authentic?</summary>
+                    <p>Yes. We source directly from weavers and our silk sarees are Silk Mark certified.</p>
+                </details>
+                <details class="faq reveal">
+                    <summary>Do you offer Cash on Delivery?</summary>
+                    <p>Yes, COD is available on selected pin codes. You can also pay via UPI or card.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+    <div id="overlay-root"></div>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

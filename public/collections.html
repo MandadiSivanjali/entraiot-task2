@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Collections | Saree Elegance</title>
+
+    <meta name="description" content="Explore our saree collections, including silk, cotton, Banarasi and bridal sarees. Find the perfect saree for every occasion.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="collections">
+
+    <div id="site-header"></div>
+
+    <main>
+
+        <!-- Collections Page Heading -->
+        <section class="page-hero">
+            <div class="container">
+                <p class="crumbs">
+                    <a href="index.html">Home</a> / Collections
+                </p>
+
+                <h1>Our Saree <em>Collections</em></h1>
+
+                <p>
+                    Discover beautiful sarees for every occasion.
+                    From traditional handlooms to elegant designer collections.
+                </p>
+            </div>
+        </section>
+
+        <!-- Collections and Products -->
+        <section class="collections">
+            <div class="container shop-layout">
+
+                <!-- Sidebar Filters -->
+                <aside class="filters" aria-label="Product filters">
+
+                    <div class="filter-group">
+                        <h4>Categories</h4>
+
+                        <div
+                            class="tabs"
+                            id="tabs"
+                            role="tablist"
+                            aria-label="Saree categories">
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Price Range</h4>
+
+                        <select
+                            id="price-filter"
+                            class="filter-select"
+                            aria-label="Filter sarees by price">
+
+                            <option value="all">All prices</option>
+                            <option value="0-2000">Under ₹2,000</option>
+                            <option value="2000-4000">₹2,000 – ₹4,000</option>
+                            <option value="4000-8000">₹4,000 – ₹8,000</option>
+                            <option value="8000-999999">Above ₹8,000</option>
+
+                        </select>
+                    </div>
+
+                    <button class="link-btn" data-clear-filters>
+                        Clear all filters
+                    </button>
+
+                </aside>
+
+                <!-- Main Product Section -->
+                <div class="shop-main">
+
+                    <!-- Category Introduction -->
+                    <div class="cat-intro" id="cat-intro">
+
+                        <h3 id="cat-title">All Sarees</h3>
+
+                        <p id="cat-tag">
+                            Our complete range of handpicked sarees
+                        </p>
+
+                    </div>
+
+                    <!-- Sorting and Product Count -->
+                    <div class="toolbar">
+
+                        <p class="result-count" id="result-count"></p>
+
+                        <label class="select">
+                            <span>Sort by</span>
+
+                            <select id="sort">
+                                <option value="featured">Featured</option>
+                                <option value="low">Price: Low to High</option>
+                                <option value="high">Price: High to Low</option>
+                                <option value="rating">Top Rated</option>
+                                <option value="name">Name: A to Z</option>
+                            </select>
+                        </label>
+
+                    </div>
+
+                    <!-- Products are loaded using JavaScript -->
+                    <div class="grid" id="product-grid"></div>
+
+                    <!-- Empty Search Results -->
+                    <div class="empty" id="empty" hidden>
+
+                        <div class="empty-icon">🔍</div>
+
+                        <h3>No sarees found</h3>
+
+                        <p>
+                            Try a different search or clear the filters.
+                        </p>
+
+                        <button class="btn btn-primary" id="clear-filters">
+                            Clear Filters
+                        </button>
+
+                    </div>
+
+                    <!-- Recently Viewed Products -->
+                    <div class="recent" id="recent" hidden>
+
+                        <div class="recent-head">
+                            <h3>Recently Viewed</h3>
+
+                            <button class="link-btn" data-clearrecent>
+                                Clear
+                            </button>
+                        </div>
+
+                        <div class="recent-grid" id="recent-grid"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <div id="site-footer"></div>
+
+    <div id="overlay-root"></div>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
