@@ -1863,3 +1863,59 @@ footer .logo span, .footer-slim .logo span { color: var(--gold-l); }
         display: grid;
     }
 }
+@media (max-width: 780px) {
+    .nav-inner {
+        height: auto !important;
+        min-height: 72px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .navbar {
+        height: auto;
+    }
+
+    .search-wrap {
+        position: relative;
+        width: 100%;
+        flex-basis: 100%;
+        margin-left: 0;
+    }
+}
+
+/* COLLECTIONS PAGE - MOBILE WIDTH FIX */
+@media (max-width: 768px) {
+    .page-hero,
+    .collections {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .page-hero .container,
+    .collections .container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .shop-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        gap: 24px;
+    }
+
+    .filters,
+    .shop-main {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .shop-main {
+        overflow: hidden;
+    }
+
+    #product-grid {
+        width: 100%;
+        min-width: 0;
+    }
+}
