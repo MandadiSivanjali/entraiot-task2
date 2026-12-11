@@ -325,7 +325,7 @@ button { cursor: pointer; }
 .about-stats small { font-size: 13px; color: var(--muted); }
 
 .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 90px; }
-.pillar { padding: 34px 26px; text-align: center; background:transparent; border: none, box-shadow none; }
+.pillar { padding: 34px 26px; text-align: center; background: #fff; border: 1px solid var(--line); border-radius: var(--r); transition: transform .3s var(--ease), box-shadow .3s; }
 .pillar:hover { transform: translateY(-8px); box-shadow: var(--sh); }
 .pillar .ico { display: grid; place-items: center; width: 58px; height: 58px; margin: 0 auto 18px; border-radius: 16px; background: var(--gold-xl); color: var(--wine); }
 .pillar h4 { margin-bottom: 6px; font-size: 19px; color: var(--wine); }
@@ -1861,6 +1861,64 @@ footer .logo span, .footer-slim .logo span { color: var(--gold-l); }
 
     .hamburger {
         display: grid;
+    }
+}
+
+/* FIX: MOBILE SEARCH BAR OVERLAPPING PAGE CONTENT */
+@media (max-width: 780px) {
+    .nav-inner {
+        height: auto !important;
+        min-height: 72px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .navbar {
+        height: auto;
+    }
+
+    .search-wrap {
+        position: relative;
+        width: 100%;
+        flex-basis: 100%;
+        margin-left: 0;
+    }
+}
+
+/* COLLECTIONS PAGE - MOBILE WIDTH FIX */
+@media (max-width: 768px) {
+    .page-hero,
+    .collections {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .page-hero .container,
+    .collections .container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .shop-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        gap: 24px;
+    }
+
+    .filters,
+    .shop-main {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .shop-main {
+        overflow: hidden;
+    }
+
+    #product-grid {
+        width: 100%;
+        min-width: 0;
     }
 }
 .pillar-gif {
