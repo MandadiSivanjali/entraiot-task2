@@ -1306,3 +1306,25 @@ document.addEventListener('DOMContentLoaded', async () => {
     initReveal();
     initCounters();
 });
+document.addEventListener("DOMContentLoaded", () => {
+    const animations = [
+        { id: "craft-animation", path: "/animations/craft.json" },
+        { id: "quality-animation", path: "/animations/quality.json" },
+        { id: "prices-animation", path: "/animations/prices.json" },
+        { id: "customer-animation", path: "/animations/customer.json" }
+    ];
+
+    animations.forEach(({ id, path }) => {
+        const container = document.getElementById(id);
+
+        if (!container) return;
+
+        lottie.loadAnimation({
+            container: container,
+            renderer: "svg",
+            loop: true,
+            autoplay: true,
+            path: path
+        });
+    });
+});
