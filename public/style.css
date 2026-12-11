@@ -2211,6 +2211,6 @@ footer .logo span, .footer-slim .logo span { color: var(--gold-l); }
     }
 
     .hero-banner-image {
-        object-position: 62% center;
+        object-position: 0% center;
     }
 }
