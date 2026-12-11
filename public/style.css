@@ -2141,3 +2141,29 @@ footer .logo span, .footer-slim .logo span { color: var(--gold-l); }
         padding: 60px 20px;
     }
 }
+/* DESKTOP HERO BANNER IMAGE FIX */
+@media (min-width: 901px) {
+    .hero-banner {
+        width: 100%;
+        height: 85vh;
+        min-height: 650px;
+        max-height: 850px;
+        overflow: hidden;
+    }
+
+    .hero-slides,
+    .hero-slide {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .hero-banner-image {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
+    }
+}
