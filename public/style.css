@@ -2214,3 +2214,26 @@ footer .logo span, .footer-slim .logo span { color: var(--gold-l); }
         object-position: 0% center;
     }
 }
+/* LARGE LAPTOPS ONLY */
+@media (min-width: 901px) {
+    .hero-banner-image {
+        object-fit: cover;
+        object-position: center 0%;
+        transform: scale(0.90);
+    }
+}
+
+/* TABLETS AND MOBILE */
+@media (max-width: 900px) {
+    .hero-banner-image {
+        transform: none;
+        object-fit: cover;
+        object-position: 58% center;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-banner-image {
+        object-position: 62% center;
+    }
+}
