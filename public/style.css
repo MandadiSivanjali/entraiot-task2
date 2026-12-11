@@ -325,7 +325,7 @@ button { cursor: pointer; }
 .about-stats small { font-size: 13px; color: var(--muted); }
 
 .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 90px; }
-.pillar { padding: 34px 26px; text-align: center; background: #fff; border: 1px solid var(--line); border-radius: var(--r); transition: transform .3s var(--ease), box-shadow .3s; }
+.pillar { padding: 34px 26px; text-align: center; background:transparent; border: none, box-shadow none; }
 .pillar:hover { transform: translateY(-8px); box-shadow: var(--sh); }
 .pillar .ico { display: grid; place-items: center; width: 58px; height: 58px; margin: 0 auto 18px; border-radius: 16px; background: var(--gold-xl); color: var(--wine); }
 .pillar h4 { margin-bottom: 6px; font-size: 19px; color: var(--wine); }
@@ -1863,59 +1863,35 @@ footer .logo span, .footer-slim .logo span { color: var(--gold-l); }
         display: grid;
     }
 }
-@media (max-width: 780px) {
-    .nav-inner {
-        height: auto !important;
-        min-height: 72px;
-        padding-top: 12px;
-        padding-bottom: 12px;
+.pillar-gif {
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 18px;
+  animation: gentleFloat 3 ease-in-out infinite;
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+@keyframes gentleFloat {
+    0%, 100% {
+        transform: translateY(0);
     }
-
-    .navbar {
-        height: auto;
-    }
-
-    .search-wrap {
-        position: relative;
-        width: 100%;
-        flex-basis: 100%;
-        margin-left: 0;
+    50% {
+        transform: translateY(-10px);
     }
 }
 
-/* COLLECTIONS PAGE - MOBILE WIDTH FIX */
-@media (max-width: 768px) {
-    .page-hero,
-    .collections {
-        width: 100%;
-        max-width: 100%;
-    }
+/* Hover effect */
+.pillar:hover img,
+.pillar:hover .pillar-gif {
+    transform: scale(1.2) rotate(5deg);
+    filter: drop-shadow(0 5px 8px rgba(180, 130, 50, 0.35));
+}
 
-    .page-hero .container,
-    .collections .container {
-        width: 100%;
-        max-width: 100%;
-    }
+/* Smooth card animation */
+.pillar {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
 
-    .shop-layout {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        width: 100%;
-        gap: 24px;
-    }
-
-    .filters,
-    .shop-main {
-        width: 100%;
-        min-width: 0;
-    }
-
-    .shop-main {
-        overflow: hidden;
-    }
-
-    #product-grid {
-        width: 100%;
-        min-width: 0;
-    }
+.pillar:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px rgba(100, 30, 45, 0.15);
 }
