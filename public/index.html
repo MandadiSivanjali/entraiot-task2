@@ -15,83 +15,515 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Hide automatically generated header */
+        #site-header {
+            display: none !important;
+        }
+
+        /* DISCOVER OUR STORY */
+        .home-story {
+            padding: 85px 0 70px;
+            text-align: center;
+            overflow: hidden;
+            background: #fcf8f4;
+        }
+
+        .home-story .section-label {
+            letter-spacing: 4px;
+            font-size: 12px;
+            color: #9b765f;
+            font-weight: 500;
+        }
+
+        .home-story h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 5vw, 48px);
+            color: #392b25;
+            margin: 15px 0 10px;
+        }
+
+        .story-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            font-style: italic;
+            color: #9b765f;
+            margin-bottom: 22px;
+        }
+
+        .home-story-intro {
+            max-width: 760px;
+            margin: 0 auto 35px;
+            line-height: 1.95;
+            font-size: 14px;
+            color: #6d625b;
+        }
+
+        /* THREE BRAND HIGHLIGHTS */
+        .story-highlights {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 900px;
+            margin: 45px auto 55px;
+        }
+
+        .story-highlight {
+            padding: 22px 15px;
+            border: 1px solid #eaded3;
+            border-radius: 8px;
+            background: #fffdfb;
+            transition: transform .35s ease, box-shadow .35s ease;
+        }
+
+        .story-highlight:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(75, 20, 40, 0.09);
+        }
+
+        /* PREMIUM ANIMATED STORY ICONS */
+        .story-icon {
+            width: 76px;
+            height: 76px;
+            margin: 0 auto 18px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #f8efe3, #ead9c2);
+            color: #805a39;
+            border: 1px solid #dfc8a7;
+            box-shadow: 0 6px 18px rgba(100, 65, 35, 0.10);
+            animation: storyFloat 3.5s ease-in-out infinite;
+            transition: box-shadow .35s ease;
+        }
+
+        .story-icon svg {
+            width: 42px;
+            height: 42px;
+            transition: transform .35s ease;
+        }
+
+        .story-highlight:hover .story-icon {
+            box-shadow: 0 12px 25px rgba(100, 65, 35, 0.16);
+        }
+
+        .story-highlight:hover .story-icon svg {
+            transform: scale(1.12);
+        }
+
+        .craft-icon {
+            animation-delay: .5s;
+            background: linear-gradient(145deg, #f7e9e9, #ead1d5);
+            color: #854b5b;
+            border-color: #dfc0c7;
+        }
+
+        .elegance-icon {
+            animation-delay: 1s;
+            background: linear-gradient(145deg, #f7efd9, #eadbb5);
+            color: #96712f;
+            border-color: #dfc995;
+        }
+
+        @keyframes storyFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-7px);
+            }
+        }
+
+        .story-highlight h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            color: #49362c;
+            margin-bottom: 8px;
+        }
+
+        .story-highlight p {
+            font-size: 12px;
+            line-height: 1.8;
+            color: #80736b;
+        }
+
+        /* SWIPEABLE IMAGE GALLERY */
+        .story-gallery {
+            display: flex;
+            gap: 22px;
+            overflow-x: auto;
+            padding: 10px 5% 30px;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .story-gallery::-webkit-scrollbar {
+            display: none;
+        }
+
+        .story-card {
+            flex: 0 0 75%;
+            max-width: 520px;
+            scroll-snap-align: center;
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #f8eee8;
+        }
+
+        .story-card img {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .story-card:hover img {
+            transform: scale(1.04);
+        }
+
+        .story-card-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 35px 20px 22px;
+            color: white;
+            text-align: left;
+            background: linear-gradient(transparent, rgba(0,0,0,0.65));
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+        }
+
+        /* OUR PROMISE */
+        .story-promise {
+            max-width: 760px;
+            margin: 55px auto 0;
+            padding: 35px 25px;
+            border-top: 1px solid #e7d8cb;
+        }
+
+        .story-promise h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            color: #49362c;
+            margin-bottom: 15px;
+        }
+
+        .story-promise p {
+            color: #70635a;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .story-promise .promise-ending {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 18px;
+            color: #a27b60;
+            margin-top: 15px;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+        @media (max-width: 600px) {
+            .home-story {
+                padding: 55px 0 45px;
+            }
+
+            .home-story-intro {
+                padding: 0 10px;
+                font-size: 13px;
+            }
+
+            .story-highlights {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                margin: 30px 15px 40px;
+            }
+
+            .story-highlight {
+                padding: 18px;
+            }
+
+            .story-card {
+                flex-basis: 88%;
+            }
+
+            .story-card img {
+                height: 380px;
+            }
+
+            .story-card-caption {
+                font-size: 20px;
+            }
+
+            .story-promise {
+                margin-top: 35px;
+                padding: 30px 18px;
+            }
+        }
+
+        /* ACCESSIBILITY */
+        @media (prefers-reduced-motion: reduce) {
+            .story-icon {
+                animation: none;
+            }
+
+            .story-highlight,
+            .story-icon svg,
+            .story-card img {
+                transition: none;
+            }
+        }
+    </style>
 </head>
 
 <body data-page="home">
 
-    <!-- Header is added by script.js -->
+    <!-- Header placeholder retained for script compatibility -->
     <div id="site-header"></div>
 
     <main>
 
-        <!-- HERO SECTION -->
-        
-<!-- HOMEPAGE HERO BANNER -->
-<section class="hero hero-banner">
+        <!-- HOMEPAGE MODEL BANNER SLIDESHOW -->
+        <section class="hero hero-banner">
 
-    <!-- Banner background image -->
-    <img
-        src="images/hero-saree-models.jpg"
-        alt="Elegant traditional Indian silk saree collection"
-        class="hero-banner-image"
-    >
+            <div class="hero-slides">
 
-    <!-- Dark overlay -->
-    <div class="hero-banner-overlay"></div>
+                <div class="hero-slide active">
+                    <img src="images/hero-saree-models.jpg"
+                         alt="Elegant saree model"
+                         class="hero-banner-image">
+                </div>
 
-    <!-- Banner content -->
-    <div class="container hero-banner-content">
+                <div class="hero-slide">
+                    <img src="images/hero-model-2.jpg"
+                         alt="Traditional silk saree model"
+                         class="hero-banner-image">
+                </div>
 
-        <div class="hero-banner-text">
+                <div class="hero-slide">
+                    <img src="images/hero-model-3.jpg"
+                         alt="Beautiful designer saree"
+                         class="hero-banner-image">
+                </div>
+                <div class="hero-slide">
+                    <img src="images/hero-model-4.jpg"
+                         alt="Beautiful pochampalli ikkat saree"
+                         class="hero-banner-image">
+                </div>
 
-            
-
-            <h1>
-                Elegance Woven<br>
-                in Every <em>Thread.</em>
-            </h1>
-
-            <p>
-                Discover timeless sarees crafted for every beautiful occasion.
-            </p>
-
-            <div class="hero-banner-buttons">
-                <a href="collections.html" class="btn btn-primary">
-                    Explore Collection <span>→</span>
-                </a>
-
-                <a href="about.html" class="btn btn-ghost">
-                    Discover Our Story
-                </a>
             </div>
 
-            <div class="hero-banner-features">
-                <span>✦ Authentic Weaves</span>
-                <span>✦ Elegant Designs</span>
-                <span>✦ Timeless Tradition</span>
+            <div class="hero-banner-overlay"></div>
+
+            <div class="container hero-banner-content">
+                <div class="hero-banner-text">
+
+                    <h1>
+                        Elegance Woven<br>
+                        in Every <em>Thread.</em>
+                    </h1>
+
+                    <p>
+                        Discover timeless sarees crafted for every beautiful occasion.
+                    </p>
+
+                    <a href="collections.html" class="btn btn-primary">
+                        Explore Collection <span>→</span>
+                    </a>
+
+                </div>
             </div>
 
-        </div>
+            <div class="hero-slide-indicators">
+                <button class="active" aria-label="Show banner 1"></button>
+                <button aria-label="Show banner 2"></button>
+                <button aria-label="Show banner 3"></button>
+                <button aria-label="Show banner 3"></button>
 
-        <div class="hero-banner-side-note">
-            <span>THE ART OF</span>
-            <strong>Indian<br>Elegance</strong>
-            <small>Tradition meets modern style</small>
-        </div>
+            </div>
 
-    </div>
+        </section>
 
-    <div class="hero-banner-bottom">
-        <span>CELEBRATE EVERY MOMENT IN STYLE</span>
-        <span>01 — 2026</span>
-    </div>
+        <!-- DISCOVER OUR STORY -->
+        <section class="home-story">
 
-</section>
+            <div class="container">
 
+                <span class="section-label">
+                    THE SOUL OF INDIAN TRADITION
+                </span>
+
+                <h2>Discover Our Story</h2>
+
+                <div class="story-subtitle">
+                    Where Tradition Meets Timeless Elegance
+                </div>
+
+                <p class="home-story-intro">
+                    At Saree Elegance, we believe a saree is more than
+                    six yards of fabric. It is an expression of culture,
+                    grace and identity. Every drape carries a story,
+                    every thread reflects artistry, and every design
+                    celebrates the beauty of womanhood.
+
+                    We bring together the charm of traditional Indian
+                    styles and the elegance of modern designs to make
+                    every occasion truly special.
+                </p>
+
+                <!-- BRAND HIGHLIGHTS -->
+                <div class="story-highlights">
+
+                    <!-- OUR HERITAGE ICON -->
+                    <div class="story-highlight">
+
+                        <div class="story-icon heritage-icon">
+                            <svg viewBox="0 0 64 64" fill="none"
+                                 stroke="currentColor" stroke-width="2"
+                                 stroke-linecap="round" stroke-linejoin="round"
+                                 aria-hidden="true">
+                                <path d="M10 27L32 12L54 27"/>
+                                <path d="M14 29H50"/>
+                                <path d="M17 29V48M27 29V48M37 29V48M47 29V48"/>
+                                <path d="M11 50H53"/>
+                                <path d="M8 55H56"/>
+                                <path d="M25 48V39C25 35 39 35 39 39V48"/>
+                                <circle cx="32" cy="23" r="2"/>
+                            </svg>
+                        </div>
+
+                        <h3>Our Heritage</h3>
+
+                        <p>
+                            Inspired by the rich traditions and timeless
+                            beauty of Indian sarees.
+                        </p>
+
+                    </div>
+
+                    <!-- OUR CRAFT ICON -->
+                    <div class="story-highlight">
+
+                        <div class="story-icon craft-icon">
+                            <svg viewBox="0 0 64 64" fill="none"
+                                 stroke="currentColor" stroke-width="2"
+                                 stroke-linecap="round" stroke-linejoin="round"
+                                 aria-hidden="true">
+                                <path d="M32 32C20 27 20 15 32 10C44 15 44 27 32 32Z"/>
+                                <path d="M32 32C37 20 49 20 54 32C49 44 37 44 32 32Z"/>
+                                <path d="M32 32C44 37 44 49 32 54C20 49 20 37 32 32Z"/>
+                                <path d="M32 32C27 44 15 44 10 32C15 20 27 20 32 32Z"/>
+                                <circle cx="32" cy="32" r="5"/>
+                                <path d="M32 5V10M32 54V59M5 32H10M54 32H59"/>
+                            </svg>
+                        </div>
+
+                        <h3>Our Craft</h3>
+
+                        <p>
+                            Celebrating beautiful patterns, rich textures
+                            and intricate saree designs.
+                        </p>
+
+                    </div>
+
+                    <!-- OUR ELEGANCE ICON -->
+                    <div class="story-highlight">
+
+                        <div class="story-icon elegance-icon">
+                            <svg viewBox="0 0 64 64" fill="none"
+                                 stroke="currentColor" stroke-width="2"
+                                 stroke-linecap="round" stroke-linejoin="round"
+                                 aria-hidden="true">
+                                <path d="M32 6L37 25L56 32L37 37L32 56L25 37L6 32L25 25L32 6Z"/>
+                                <path d="M49 7L51 14L58 16L51 18L49 25L47 18L40 16L47 14L49 7Z"/>
+                                <path d="M13 43L15 49L21 51L15 53L13 59L11 53L5 51L11 49L13 43Z"/>
+                            </svg>
+                        </div>
+
+                        <h3>Our Elegance</h3>
+
+                        <p>
+                            Styles that make every celebration and
+                            special moment memorable.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- SWIPEABLE STORY IMAGE GALLERY -->
+            <div class="story-gallery">
+
+                <div class="story-card">
+                    <img src="images/story-image-1.jpg"
+                         alt="Elegant bridal saree portrait"
+                         loading="lazy">
+
+                    <div class="story-card-caption">
+                        The Beauty of Tradition
+                    </div>
+                </div>
+
+                <div class="story-card">
+                    <img src="images/story-image-2.jpg"
+                         alt="Traditional saree craftsmanship"
+                         loading="lazy">
+
+                    <div class="story-card-caption">
+                        Artistry in Every Thread
+                    </div>
+                </div>
+
+                <div class="story-card">
+                    <img src="images/story-image-3.jpg"
+                         alt="Beautiful designer saree collection"
+                         loading="lazy">
+
+                    <div class="story-card-caption">
+                        Elegance for Every Occasion
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- OUR PROMISE -->
+            <div class="container">
+
+                <div class="story-promise">
+
+                    <h3>Our Promise</h3>
+
+                    <p>
+                        We are here to celebrate your love for sarees
+                        with beautiful designs inspired by Indian heritage.
+                        From everyday elegance to unforgettable celebrations,
+                        discover styles that let you express your individuality.
+                    </p>
+
+                    <div class="promise-ending">
+                        Saree Elegance — A tradition of grace, a story of beauty.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
 
     </main>
 
-    <!-- Footer and overlays are added by script.js -->
+    <!-- Footer and overlays -->
     <div id="site-footer"></div>
     <div id="overlay-root"></div>
 
