@@ -1954,7 +1954,7 @@ footer .logo span, .footer-slim .logo span { color: var(--gold-l); }
 /* Larger laptop screens */
 @media (min-width: 1200px) {
     .hero-banner {
-        height: 92vh;
+        height: 100vh;
         min-height: 680px;
     }
 
@@ -1976,9 +1976,9 @@ footer .logo span, .footer-slim .logo span { color: var(--gold-l); }
 }
 
 /* Mobile */
-@media (max-width: 600px) {
+@media (max-width: 700px) {
     .hero-banner {
-        height: 600px;
+        height: 700px;
         min-height: 500px;
     }
 
