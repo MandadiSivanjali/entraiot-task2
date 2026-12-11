@@ -2111,3 +2111,106 @@ footer .logo span, .footer-slim .logo span { color: var(--gold-l); }
         padding: 60px 20px;
     }
 }
+
+
+/* =====================================================
+   FINAL HERO FIX — LARGE LAPTOPS + RESPONSIVE HEIGHT
+   Keeps the slideshow images, fills the screen, and removes
+   the short-banner gap before Discover Our Story.
+   ===================================================== */
+.hero-banner {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    min-height: 620px;
+    max-height: none;
+    margin: 0;
+    overflow: hidden;
+    isolation: isolate;
+    background: #2b1717;
+}
+
+.hero-slides,
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-slide {
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.hero-slide.active {
+    opacity: 1;
+    z-index: 1;
+}
+
+.hero-banner-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 24%;
+}
+
+.hero-banner-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+}
+
+.hero-banner-content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.hero-slide-indicators {
+    z-index: 4;
+}
+
+.home-story {
+    margin-top: 0;
+}
+
+/* Wide and tall laptop screens: use the full available screen height. */
+@media (min-width: 901px) {
+    .hero-banner {
+        height: 100vh;
+        height: 100svh;
+        min-height: 680px;
+    }
+
+    .hero-banner-image {
+        object-position: center 20%;
+    }
+}
+
+/* Smaller screens retain a content-friendly banner height. */
+@media (max-width: 900px) {
+    .hero-banner {
+        height: auto;
+        min-height: 680px;
+    }
+
+    .hero-banner-image {
+        object-position: 58% center;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-banner {
+        min-height: 680px;
+    }
+
+    .hero-banner-image {
+        object-position: 62% center;
+    }
+}
