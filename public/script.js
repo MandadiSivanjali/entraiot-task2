@@ -1356,7 +1356,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function startSlideshow() {
         clearInterval(slideTimer);
-        slideTimer = setInterval(nextSlide, 4000);
+        slideTimer = setInterval(nextSlide, 3000);
     }
 
     indicators.forEach((indicator, index) => {
