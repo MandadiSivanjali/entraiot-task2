@@ -2108,8 +2108,8 @@ footer .logo span, .footer-slim .logo span { color: var(--gold-l); }
 
 @media (max-width: 768px) {
     .hero-banner {
-        height: 600px;
-        min-height: 500px;
+        height: 700px;
+        min-height: 700px;
     }
 
     .hero-banner-image {
