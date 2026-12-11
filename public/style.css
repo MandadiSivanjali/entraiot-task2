@@ -1558,40 +1558,48 @@ footer .logo span, .footer-slim .logo span { color: var(--gold-l); }
 .hero-banner {
     position: relative;
     width: 100%;
-    height: 85vh;
-    min-height: 550px;
-    max-height: 750px;
+    height: min(88vh, 820px);
+    min-height: 620px;
+    display: flex;
+    align-items: center;
     overflow: hidden;
+    isolation: isolate;
+    background: #32101f;
+    color: #fff;
 }
 
 .hero-banner-image {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
+    object-position: center 35%;
 }
 
 .hero-banner-overlay {
     position: absolute;
     inset: 0;
-    z-index: -1;
-    background:
-        linear-gradient(
-            90deg,
-            rgba(35, 7, 19, .94) 0%,
-            rgba(48, 10, 26, .82) 38%,
-            rgba(48, 10, 26, .30) 72%,
-            rgba(30, 5, 15, .12) 100%
-        );
+    z-index: 2;
+    background: linear-gradient(
+        90deg,
+        rgba(35, 7, 19, .82) 0%,
+        rgba(48, 10, 26, .58) 42%,
+        rgba(48, 10, 26, .18) 75%,
+        rgba(30, 5, 15, .08) 100%
+    );
 }
 
 .hero-banner-content {
     position: relative;
-    z-index: 1;
+    z-index: 3;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 35px;
+    width: 100%;
+    height: 100%;
     padding-top: 100px;
     padding-bottom: 110px;
 }
@@ -1989,6 +1997,7 @@ footer .logo span, .footer-slim .logo span { color: var(--gold-l); }
 .hero-slides {
     position: absolute;
     inset: 0;
+    z-index: 0;
 }
 
 .hero-slide {
@@ -2029,10 +2038,7 @@ footer .logo span, .footer-slim .logo span { color: var(--gold-l); }
     align-items: center;
 }
 
-.hero-banner-text {
-    max-width: 600px;
-    color: white;
-}
+
 
 .hero-banner-text h1 {
     font-family: 'Playfair Display', serif;
@@ -2101,151 +2107,7 @@ footer .logo span, .footer-slim .logo span { color: var(--gold-l); }
 /* MOBILE RESPONSIVENESS */
 
 @media (max-width: 768px) {
-    .hero-banner {
-        height: 700px;
-        min-height: 700px;
-    }
-
-    .hero-banner-image {
-        object-position: center;
-    }
-
-    .hero-banner-overlay {
-        background: linear-gradient(
-            0deg,
-            rgba(25, 10, 10, 0.65),
-            rgba(25, 10, 10, 0.1)
-        );
-    }
-
-    .hero-banner-content {
-        align-items: flex-end;
-        padding-bottom: 90px;
-    }
-
-    .hero-banner-text h1 {
-        font-size: 39px;
-    }
-
-    .hero-banner-text p {
-        font-size: 14px;
-    }
-
     .home-story {
         padding: 60px 20px;
-    }
-}
-/* DESKTOP HERO BANNER IMAGE FIX */
-/* DESKTOP FULL-WIDTH HERO BANNER */
-@media (min-width: 901px) {
-    .hero-banner {
-        width: 100%;
-        height: 85vh;
-        min-height: 650px;
-        max-height: 850px;
-        overflow: hidden;
-    }
-
-    .hero-banner-image {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center 35%;
-    }
-
-    .hero-banner-overlay {
-        background: linear-gradient(
-            90deg,
-            rgba(25, 10, 10, 0.35),
-            rgba(25, 10, 10, 0.05)
-        );
-    }
-}
-@media (min-width: 901px) {
-    .hero-banner-image {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        object-position: center center;
-    }
-}
-@media (min-width: 901px) {
-    .hero-banner-image {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        object-position: center center;
-    }
-}
-
-/* FINAL DESKTOP HERO BANNER FIX */
-@media (min-width: 901px) {
-
-    .hero.hero-banner {
-        position: relative !important;
-        display: block !important;
-        width: 100% !important;
-        max-width: none !important;
-        height: 85vh !important;
-        min-height: 650px !important;
-        max-height: none !important;
-        padding: 0 !important;
-        overflow: hidden !important;
-        isolation: isolate;
-        background: #2b1717;
-    }
-
-    .hero.hero-banner .hero-slides {
-        position: absolute !important;
-        inset: 0 !important;
-        width: 100% !important;
-        height: 100% !important;
-    }
-
-    .hero.hero-banner .hero-slide {
-        position: absolute !important;
-        inset: 0 !important;
-        width: 100% !important;
-        height: 100% !important;
-        opacity: 0;
-        overflow: hidden;
-    }
-
-    .hero.hero-banner .hero-slide.active {
-        opacity: 1 !important;
-        z-index: 1 !important;
-    }
-
-    .hero.hero-banner .hero-banner-image {
-        position: absolute !important;
-        inset: 0 !important;
-        display: block !important;
-        width: 100% !important;
-        height: 100% !important;
-        max-width: none !important;
-        object-fit: cover !important;
-        object-position: center center !important;
-        z-index: 0 !important;
-    }
-
-    .hero.hero-banner .hero-banner-overlay {
-        z-index: 2 !important;
-        background: linear-gradient(
-            90deg,
-            rgba(25, 10, 10, 0.35),
-            rgba(25, 10, 10, 0.05)
-        ) !important;
-    }
-
-    .hero.hero-banner .hero-banner-content {
-        position: relative !important;
-        z-index: 3 !important;
-        width: 92% !important;
-        height: 100% !important;
-        margin: 0 auto !important;
-    }
-
-    .hero.hero-banner .hero-slide-indicators {
-        z-index: 4 !important;
     }
 }
